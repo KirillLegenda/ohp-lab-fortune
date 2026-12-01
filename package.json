@@ -1,0 +1,21 @@
+{
+  "name": "ohp-lab-fortune",
+  "version": "4.11.0",
+  "private": true,
+  "type": "module",
+  "description": "OHP.EXE — оракул сдачи лабораторных и тонкости C++",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node local-server.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "telegram:webhook": "node scripts/setup-telegram-webhook.js",
+    "grades:baseline": "node scripts/prepare-grade-baseline.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

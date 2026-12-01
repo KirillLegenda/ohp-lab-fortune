@@ -1,0 +1,4 @@
+# Copy to .dev.vars. Never commit the real file or send its contents in chat.
+TELEGRAM_BOT_USERNAME=your_ohp_bot
+TELEGRAM_BOT_TOKEN=replace_with_token_from_BotFather
+TELEGRAM_WEBHOOK_SECRET=replace_with_random_64_character_hex_secret
