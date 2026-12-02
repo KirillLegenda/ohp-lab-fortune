@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ohp}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: ohp}}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata: {labels: {app: ohp}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: web
+          image: ohp-local:BUILD
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          envFrom:
+            - configMapRef: {name: ohp}
+            - secretRef: {name: ohp-db}
+            - secretRef: {name: ohp-telegram, optional: true}
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+          livenessProbe:
+            httpGet: {path: /api/health, port: http}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: "1", memory: 256Mi}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: drop-reminders}
+spec:
+  schedule: "0 20 * * *"
+  timeZone: Europe/Moscow
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 1800
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          containers:
+            - name: reminders
+              image: ohp-local:BUILD
+              imagePullPolicy: Never
+              command: [ohp, reminders]
+              envFrom:
+                - configMapRef: {name: ohp}
+                - secretRef: {name: ohp-db}
+                - secretRef: {name: ohp-telegram, optional: true}

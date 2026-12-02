@@ -1,0 +1,65 @@
+<aside class="panel entry">
+  <h2>Добавить материал</h2>
+  <form action="{{ url_for('add_notes') }}" method="post" enctype="multipart/form-data">
+    {{ token() }}
+    <label>Тип текста
+      <select name="source">
+        <option value="event">Событие или наблюдение</option>
+        <option value="chat">Переписка из чата</option>
+      </select>
+    </label>
+    <label>Дата материала<input type="date" name="day" value="{{ today }}" required></label>
+    <label>Текст
+      <textarea name="body" rows="6" maxlength="80000" placeholder="Что произошло? Что сказал или сделал Влад Сергей?"></textarea>
+    </label>
+    <label>Или загрузить переписку из TXT<input type="file" name="transcript" accept=".txt,text/plain"></label>
+    <p class="hint">В переписке каждая непустая строка станет отдельной заметкой. До 100 строк за раз, кодировка файла UTF-8.</p>
+    <label>Категория
+      <select name="category">
+        <option value="auto">Предложить автоматически</option>
+        {% for key, name in labels.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="primary">Добавить на разбор</button>
+  </form>
+</aside>
+<section>
+  <h2>Заметки</h2>
+  <p class="hint">Одобренный текст входит в описание сцены. Перед одобрением можно убрать имена собеседников и личные детали. Заметки из «Прочего» пропускаются.</p>
+  <nav class="filters" aria-label="Категории">
+    {% for key, name in [('all', 'Все')] + labels.items()|list %}
+      <a href="{{ url_for('index', category=key) }}" {% if category == key %}aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
+  {% for row in rows %}
+    <article class="panel note">
+      <div class="meta">
+        <span>{{ 'Переписка' if row.source == 'chat' else 'Запись редактора' }} · {{ row.happened_on.strftime('%d.%m.%Y') }}</span>
+        <strong>{{ 'Одобрено' if row.approved else 'На разборе' }}</strong>
+      </div>
+      <form method="post" action="{{ url_for('review', note_id=row.id) }}">
+        {{ token() }}
+        <label class="sr" for="body-{{ row.id }}">Текст заметки</label>
+        <textarea id="body-{{ row.id }}" name="body" maxlength="1600" rows="2" required>{{ row.body }}</textarea>
+        <div class="actions">
+          <label>Категория
+            <select name="category">
+              {% for key, name in labels.items() %}
+                <option value="{{ key }}" {% if key == row.category %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="approved" value="yes" {% if row.approved %}checked{% endif %}> Использовать в мемах
+          </label>
+        </div>
+        <div class="actions">
+          <button>Сохранить</button>
+          <button class="danger" formaction="{{ url_for('remove_note', note_id=row.id) }}" formnovalidate>Удалить заметку</button>
+        </div>
+      </form>
+    </article>
+  {% else %}
+    <div class="empty">В этой категории пока нет заметок.</div>
+  {% endfor %}
+</section>

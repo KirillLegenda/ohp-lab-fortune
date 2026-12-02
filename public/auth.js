@@ -1,6 +1,6 @@
 import { showSiteError } from './errors.js';
 
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const dialog = $('auth-dialog');
 const form = $('auth-form');
 const submit = $('auth-submit');
@@ -16,13 +16,15 @@ $('auth-birthDate').max = new Date().toISOString().slice(0, 10);
 async function api(path, body) {
   const response = await fetch(`/api/auth/${path}`, {
     method: body === undefined ? 'GET' : 'POST',
-    credentials: 'same-origin', cache: 'no-store',
+    credentials: 'same-origin',
+    cache: 'no-store',
     headers: body === undefined ? {} : { 'content-type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(12000)
+    signal: AbortSignal.timeout(12000),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || 'Не удалось войти. Попробуй ещё раз.');
+  if (!response.ok)
+    throw new Error(result.error || 'Не удалось войти. Попробуй ещё раз.');
   return result;
 }
 function error(message) {
@@ -38,7 +40,9 @@ function setUser(next) {
   user = next;
   $('auth-signed-in').hidden = !user;
   $('auth-signed-out').hidden = Boolean(user);
-  $('account-label').textContent = user ? user.firstName : 'Войти через Telegram';
+  $('account-label').textContent = user
+    ? user.firstName
+    : 'Войти через Telegram';
   $('account-button').classList.toggle('is-authenticated', Boolean(user));
   if (user) {
     stopPolling();
@@ -47,10 +51,16 @@ function setUser(next) {
     form.hidden = false;
     $('profile-name').textContent = `${user.firstName} ${user.lastName}`;
     $('profile-telegram').textContent = `@${user.telegramUsername}`;
-    $('profile-birthDate').textContent = user.birthDate.split('-').reverse().join('.');
-    for (const key of ['firstName', 'lastName', 'birthDate']) $(key).value = user[key];
+    $('profile-birthDate').textContent = user.birthDate
+      .split('-')
+      .reverse()
+      .join('.');
+    for (const key of ['firstName', 'lastName', 'birthDate'])
+      $(key).value = user[key];
   }
-  document.dispatchEvent(new CustomEvent('ohp:authchange', { detail: { user } }));
+  document.dispatchEvent(
+    new CustomEvent('ohp:authchange', { detail: { user } }),
+  );
 }
 export const currentUser = () => user;
 function pending(until, link) {
@@ -79,7 +89,10 @@ async function poll() {
     error('Время подтверждения истекло. Начни вход заново.');
     return;
   }
-  if (document.hidden) { pollTimer = setTimeout(poll, 2000); return; }
+  if (document.hidden) {
+    pollTimer = setTimeout(poll, 2000);
+    return;
+  }
   checking = true;
   try {
     const result = await api('status');
@@ -88,23 +101,36 @@ async function poll() {
       completing = true;
       $('auth-cancel').disabled = true;
       const complete = await api('complete', {});
-      if (!canceling) { setUser(complete.user); error(''); }
+      if (!canceling) {
+        setUser(complete.user);
+        error('');
+      }
       return;
     }
     if (result.status === 'consumed') {
       const session = await api('session');
-      if (session.user) { setUser(session.user); error(''); }
-      else { resetPending(); error('Этот вход уже завершён. Начни новый запрос.'); }
+      if (session.user) {
+        setUser(session.user);
+        error('');
+      } else {
+        resetPending();
+        error('Этот вход уже завершён. Начни новый запрос.');
+      }
       return;
     }
     if (['denied', 'expired'].includes(result.status)) {
       resetPending();
-      error(result.status === 'denied' ? 'Вход отклонён в Telegram. Можно попробовать снова.' : 'Время подтверждения истекло. Начни вход заново.');
+      error(
+        result.status === 'denied'
+          ? 'Вход отклонён в Telegram. Можно попробовать снова.'
+          : 'Время подтверждения истекло. Начни вход заново.',
+      );
       return;
     }
     $('auth-pending-status').textContent = 'Ждём подтверждения…';
   } catch (cause) {
-    $('auth-pending-status').textContent = 'Связь прервалась. Повторяем проверку…';
+    $('auth-pending-status').textContent =
+      'Связь прервалась. Повторяем проверку…';
     showSiteError(cause);
   } finally {
     completing = false;
@@ -124,11 +150,18 @@ $('account-button').addEventListener('click', () => {
   dialog.showModal();
 });
 $('auth-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
+dialog.addEventListener('click', (event) => {
   const bounds = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+  if (
+    event.target === dialog &&
+    (event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom)
+  )
+    dialog.close();
 });
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!enabled || submit.disabled || !form.reportValidity()) return;
   error('');
@@ -137,8 +170,13 @@ form.addEventListener('submit', async event => {
   try {
     const result = await api('start', Object.fromEntries(new FormData(form)));
     pending(result.expiresAt, result.telegramUrl);
-  } catch (cause) { error(cause.name === 'TimeoutError' ? 'Сервер не отвечает. Попробуй ещё раз.' : cause.message); }
-  finally {
+  } catch (cause) {
+    error(
+      cause.name === 'TimeoutError'
+        ? 'Сервер не отвечает. Попробуй ещё раз.'
+        : cause.message,
+    );
+  } finally {
     submit.disabled = !enabled;
     submit.querySelector('.btn-text').textContent = 'Продолжить в Telegram';
   }
@@ -169,11 +207,17 @@ $('auth-logout').addEventListener('click', async () => {
     form.reset();
     for (const key of ['firstName', 'lastName', 'birthDate']) $(key).value = '';
     error('');
-  } catch (cause) { error(cause.message); }
-  finally { $('auth-logout').disabled = false; }
+  } catch (cause) {
+    error(cause.message);
+  } finally {
+    $('auth-logout').disabled = false;
+  }
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && expiresAt) { stopPolling(); void poll(); }
+  if (!document.hidden && expiresAt) {
+    stopPolling();
+    void poll();
+  }
 });
 
 async function initialize() {
@@ -185,7 +229,9 @@ async function initialize() {
   } catch {
     // Prediction remains available if the account service is temporarily unavailable.
     enabled = false;
-    showSiteError('Не удалось проверить аккаунт. Обнови страницу или попробуй позже.');
+    showSiteError(
+      'Не удалось проверить аккаунт. Обнови страницу или попробуй позже.',
+    );
   }
   $('auth-unavailable').hidden = enabled;
   submit.disabled = !enabled;

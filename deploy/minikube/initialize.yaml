@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {generateName: ohp-init-}
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      initContainers:
+        - name: verify
+          image: ohp-local:BUILD
+          imagePullPolicy: Never
+          command: [python, /opt/ohp/checks/test_postgres.py, -v]
+          env:
+            - {name: OHP_TEST_POSTGRES, value: "1"}
+          envFrom:
+            - configMapRef: {name: ohp}
+            - secretRef: {name: ohp-db}
+      containers:
+        - name: initialize
+          image: ohp-local:BUILD
+          imagePullPolicy: Never
+          command: [ohp, initialize]
+          envFrom:
+            - configMapRef: {name: ohp}
+            - secretRef: {name: ohp-db}

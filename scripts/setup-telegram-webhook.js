@@ -2,12 +2,17 @@ import { readFile } from 'node:fs/promises';
 import { parseEnv } from 'node:util';
 
 const root = new URL('../', import.meta.url);
-const origin = 'https://ohp.example.org';
+
 async function main() {
   let secrets = {};
   try { secrets = parseEnv(await readFile(new URL('.dev.vars', root), 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw new Error('Не удалось прочитать .dev.vars.'); }
   const env = { ...secrets, ...process.env };
+  const target = new URL(env.PUBLIC_ORIGIN || 'http://localhost');
+  if (target.protocol !== 'https:' || target.origin !== env.PUBLIC_ORIGIN) {
+    throw new Error('Для webhook укажи PUBLIC_ORIGIN: публичный HTTPS-адрес без пути.');
+  }
+  const origin = target.origin;
   const token = env.TELEGRAM_BOT_TOKEN;
   const secret = env.TELEGRAM_WEBHOOK_SECRET;
   if (!token || !/^[a-zA-Z0-9_-]{32,256}$/.test(secret || '') || !env.TELEGRAM_BOT_USERNAME) {
@@ -35,6 +40,6 @@ async function main() {
   if (info.url !== url) throw new Error('Telegram вернул другой адрес webhook. Проверь настройки бота.');
   console.log(`Webhook подключён для @${bot.username}: ${url}`);
   console.log(`Ожидают доставки: ${info.pending_update_count}.`);
-  if (info.last_error_date) console.log('В Telegram есть последняя ошибка доставки. Проверь секреты Worker, миграцию D1 и доступность сайта.');
+  if (info.last_error_date) console.log('В Telegram есть последняя ошибка доставки. Проверь настройки приложения и доступность сайта.');
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

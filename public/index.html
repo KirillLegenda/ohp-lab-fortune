@@ -1,251 +1,830 @@
-
 <!doctype html>
 <html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Влад Сергей или Почему ты не сдашь ОП</title>
+    <meta name="description" content="Влад Сергей или Почему ты не сдашь ОП" />
 
-  <title>Влад Сергей или Почему ты не сдашь ОП</title>
-  <meta name="description" content="Влад Сергей или Почему ты не сдашь ОП">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OHP.EXE" />
+    <meta property="og:title" content="Влад Сергей или Почему ты не сдашь ОП" />
+    <meta
+      property="og:description"
+      content="Влад Сергей или Почему ты не сдашь ОП"
+    />
+    <meta property="og:image" content="/memes/saint.webp" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OHP.EXE">
-  <meta property="og:title" content="Влад Сергей или Почему ты не сдашь ОП">
-  <meta property="og:description" content="Влад Сергей или Почему ты не сдашь ОП">
-  <meta property="og:url" content="https://ohp.example.org/">
-  <meta property="og:image" content="https://ohp.example.org/memes/saint.webp">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Влад Сергей или Почему ты не сдашь ОП"
+    />
+    <meta
+      name="twitter:description"
+      content="Влад Сергей или Почему ты не сдашь ОП"
+    />
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Влад Сергей или Почему ты не сдашь ОП">
-  <meta name="twitter:description" content="Влад Сергей или Почему ты не сдашь ОП">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/vladdrop.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/vladdrop.css">
-  <script type="module" src="/app.js"></script>
-</head>
-
-<body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="topbar">
-      <a href="/" class="brand" aria-label="OHP.exe — на главную"><span class="brand-icon">++</span><span>OHP<span class="brand-dot">.</span>EXE</span></a>
-      <div class="top-center"><span class="live-dot"></span> БОСС ОНЛАЙН <span class="dim">/ ИТМО / C++23</span></div>
-      <div class="top-actions"><div class="build-tag">build <span>4.11</span><span class="key">_</span></div><button type="button" class="account-button" id="account-button" aria-haspopup="dialog"><span class="account-icon" aria-hidden="true">↗</span><span id="account-label">Войти через Telegram</span></button></div>
-    </header>
-
-    <nav class="site-tabs" role="tablist" aria-label="Разделы сайта">
-      <button type="button" class="site-tab" id="oracle-tab" role="tab" aria-selected="true" aria-controls="oracle-view"><span aria-hidden="true">01 /</span> Оракул<span class="tab-extension">.exe</span></button>
-      <button type="button" class="site-tab" id="queues-tab" role="tab" aria-selected="false" aria-controls="queues-view" tabindex="-1"><span aria-hidden="true">02 /</span> Очереди<span class="tab-extension">.cpp</span></button>
-      <button type="button" class="site-tab" id="vladdrop-tab" role="tab" aria-selected="false" aria-controls="vladdrop-view" tabindex="-1"><span aria-hidden="true">03 /</span> VladDrop<span class="tab-extension">.gg</span></button>
-    </nav>
-
-    <main id="oracle-view" role="tabpanel" aria-labelledby="oracle-tab">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="hero-pretitle"><span class="tiny-square"></span> ОХП://ПРЕДСКАЗАТЕЛЬ_СУДЬБЫ <span class="pretitle-num">[ 001 ]</span></div>
-          <h1 id="hero-title">СДАШЬ ЛИ ТЫ <span class="hero-line">ЛАБУ<span class="hero-question">?</span></span></h1>
-          <p class="hero-sub">У тебя есть код. У Влада Сергея — вопросы, на которые даже компилятор отвечает <code>undefined behavior</code>.</p>
-          <div class="hero-code"><span class="prompt">$</span> <span class="hero-code-command">g++ -std=c++23</span> <span class="hero-code-filename">fate.cpp</span> <span class="cursor-blink">▌</span></div>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a href="/" class="brand" aria-label="OHP.exe — на главную"
+          ><span class="brand-icon">++</span
+          ><span>OHP<span class="brand-dot">.</span>EXE</span></a
+        >
+        <div class="top-center">
+          <span class="live-dot"></span> БОСС ОНЛАЙН
+          <span class="dim">/ ИТМО / C++23</span>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-outline"></div>
-          <img src="/memes/saint.webp" alt="" fetchpriority="high">
-          <div class="art-corner art-corner-top">THE FINAL BOSS<br><strong>LEVEL ∞</strong></div>
-          <div class="art-corner art-corner-bottom">СВЯТОЙ<br>ПЛЮССЕР<span>✳</span></div>
-        </div>
-      </section>
-
-      <section class="main-grid" aria-label="Предсказатель">
-        <div class="form-panel terminal-card">
-          <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>student_profile.cpp</span><span class="tab-x">C++</span></div>
-          <div class="form-content">
-            <div class="section-top"><div class="overline"><span class="accent">01</span> / ТВОЁ ДОСЬЕ</div><div class="file-status">● unsaved</div></div>
-            <h2>Кто идёт на <span>допсу?</span></h2>
-            <p class="panel-lead">Заполни поля. Судьба собирается с флагом <code>-Werror</code>.</p>
-            <form id="prediction-form" novalidate>
-              <div class="line-fields">
-                <div class="field"><label for="firstName"><span class="line-number">01</span> <span>std::string <b>имя</b></span></label><input id="firstName" name="firstName" type="text" maxlength="60" placeholder="Иван" autocomplete="given-name" required></div>
-                <div class="field"><label for="lastName"><span class="line-number">02</span> <span>std::string <b>фамилия</b></span></label><input id="lastName" name="lastName" type="text" maxlength="60" placeholder="Иванов" autocomplete="family-name" required></div>
-              </div>
-              <div class="line-fields">
-                <div class="field"><label for="birthDate"><span class="line-number">03</span> <span>auto <b>дата_рождения</b></span></label><input id="birthDate" name="birthDate" type="date" min="1900-01-01" max="2100-12-31" required></div>
-                <div class="field"><label for="examDate"><span class="line-number">04</span> <span>auto <b>дата_сдачи</b></span></label><input id="examDate" name="examDate" type="date" min="2000-01-01" max="2100-12-31" required></div>
-              </div>
-              <div class="field field-lab"><label for="labNumber"><span class="line-number">05</span> <span>int <b>номер_лабы</b></span></label><div class="lab-control"><span class="lab-prefix">LAB #</span><input id="labNumber" name="labNumber" type="number" min="1" max="99" step="1" placeholder="4" inputmode="numeric" required><span class="line-comment">// 1..99</span></div></div>
-              <div class="form-comment">}<span class="comment"> // попробуй вернуться живым</span></div>
-              <div id="form-error" class="form-error" role="alert" hidden></div>
-              <button id="predict-btn" class="predict-btn" type="submit"><span class="btn-icon">▷</span><span class="btn-text">Скомпилировать судьбу</span><span class="btn-arrow">↗</span></button>
-            </form>
+        <div class="top-actions">
+          <div class="build-tag">
+            build <span>5.0</span><span class="key">_</span>
           </div>
-          <div class="form-bottom"><span>UTF-8</span><span>Ln 5, Col 1</span><span>UTF-8 + UB</span></div>
+          <button
+            type="button"
+            class="account-button"
+            id="account-button"
+            aria-haspopup="dialog"
+          >
+            <span class="account-icon" aria-hidden="true">↗</span
+            ><span id="account-label">Войти через Telegram</span>
+          </button>
         </div>
-
-        <div class="result-panel terminal-card" id="result-panel" aria-label="Прогноз" data-mood="idle">
-          <div class="windowbar result-windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>oracle_output.log</span><span class="tab-x" id="result-window-label">WAITING</span></div>
-          <div class="result-inner">
-            <div class="section-top"><div class="overline"><span class="accent">02</span> / ПРИГОВОР КОМПИЛЯТОРА</div><div class="status-pill" id="status-pill"><span class="live-dot"></span> NO INPUT</div></div>
-            <div class="result-main">
-              <div class="meter-shell"><div class="meter" id="meter" style="--chance:0"><div class="meter-inner"><div class="meter-label">ШАНС СДАЧИ</div><div class="meter-value" id="percentage">—<small>%</small></div><div class="meter-below" id="meter-below">NOT COMPILED</div></div></div><div class="meter-star">✳</div></div>
-              <div class="result-title-block"><div class="verdict-tag" id="verdict-tag">// НЕОПРЕДЕЛЁННОСТЬ</div><h2 id="verdict">ОЖИДАНИЕ<br>ПРИГОВОРА<span class="accent">_</span></h2><p id="description" class="description">Введи свои данные слева. Компилятор вычислит, сколько плюсов ты заслужил в этой вселенной.</p></div>
-            </div>
-            <div id="loading-block" class="loading-block" hidden><div class="loading-head"><span>fate compilation</span><span class="loading-rotor">◌</span></div><div id="loading-lines" class="loading-lines" aria-live="polite"></div><div class="loading-progress"><span id="loading-progress-fill"></span></div></div>
-            <div id="result-details" class="result-details" hidden>
-              <div class="quote-row"><span class="quote-label">ВЫПАЛО ИЗ ВОПРОСНИКА</span><p id="boss-quote"></p></div>
-              <div class="details-grid"><div><span class="detail-label">ДИАГНОЗ</span><strong id="diagnosis">—</strong></div><div><span class="detail-label">ДОПСЫ</span><strong id="dops">—</strong></div></div>
-              <article class="question-card" aria-labelledby="question-title">
-                <div class="question-meta"><span class="question-label">ЕЩЁ ОДИН МАЛЕНЬКИЙ ВОПРОС</span><span id="question-topic"></span></div>
-                <h3 id="question-title"></h3>
-                <p id="question-prompt"></p>
-                <pre class="question-code"><code id="question-code"></code></pre>
-                <details class="question-answer" id="question-answer">
-                  <summary><span class="answer-closed">Посмотреть ответ</span><span class="answer-open">Скрыть ответ</span><span class="answer-chevron" aria-hidden="true">+</span></summary>
-                  <div class="answer-content"><div class="answer-version">РАЗБОР / C++23</div><div id="question-explanation"></div><div id="question-references" class="question-references"></div></div>
-                </details>
-              </article>
-              <figure class="meme-card"><img id="meme-image" src="/memes/saint.webp" alt="" loading="lazy"><figcaption id="meme-caption">АРХИВ КУЛЬТА</figcaption></figure>
-            </div>
-          </div>
-          <div class="result-bottom"><span id="ticket-label">PROCESS: <b>NOT STARTED</b></span><button type="button" class="copy-btn" id="copy-btn" hidden>КОПИРОВАТЬ РЕЗУЛЬТАТ <span>↗</span></button></div>
-        </div>
-      </section>
-    </main>
-
-    <section id="queues-view" role="tabpanel" aria-labelledby="queues-tab" tabindex="0" hidden>
-      <div class="queues-heading"><div><div class="hero-pretitle"><span class="tiny-square"></span> ОХП://ПОРЯДОК_ВЫЗОВА</div><h1>Живая очередь<span class="accent">_</span></h1><p class="queues-intro">Займи место. Сохрани надежду. Дождись вызова.</p></div><button type="button" id="queue-create-button" class="queue-secondary" hidden><span aria-hidden="true">+</span> Создать очередь</button></div>
-      <div id="queues-access-gate" class="terminal-card queues-gate"><div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>access_control.hpp</span><span class="tab-x">LOCKED</span></div><div class="queues-gate-content"><span class="gate-symbol" aria-hidden="true">{ }</span><h2 id="queues-gate-title">Сначала представься</h2><p id="queues-gate-message">Войди через Telegram. Очереди доступны участникам группы.</p><button type="button" id="queues-login-button" class="queue-secondary">Войти через Telegram ↗</button></div></div>
-      <div id="queues-content" hidden>
-        <div id="queue-notice" class="queue-notice" role="status" hidden></div>
-        <section class="terminal-card my-queues" aria-labelledby="my-queues-title">
-          <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>my_queues.cpp</span><span class="tab-x" id="my-queues-count">—</span></div>
-          <div class="my-queues-content"><div class="overline"><span class="accent">MY</span> / ТВОИ АКТИВНЫЕ ЗАПИСИ</div><h2 id="my-queues-title">Мои очереди</h2><p class="my-queues-lead">Все твои места и ближайшие сдачи. Нажми на карточку, чтобы открыть очередь.</p><p id="grade-sync-status" class="grade-sync-status" hidden></p><p id="my-queues-empty" class="my-queues-empty" hidden>Ты пока никуда не записан. Выбери очередь ниже и займи место.</p><div id="my-queues-cards" class="my-queues-cards"></div></div>
-        </section>
-        <div class="queues-layout">
-          <aside class="queue-sidebar"><div class="overline">ВЫБЕРИ СВОЮ СУДЬБУ</div><div id="queue-tabs" class="queue-tabs" role="tablist" aria-label="Очереди по предметам и мероприятиям" aria-orientation="vertical"></div></aside>
-          <section class="terminal-card queue-panel" id="queue-detail" role="tabpanel" aria-label="Выбранная очередь" aria-busy="false">
-            <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>std::queue&lt;student&gt;</span><button type="button" id="queue-refresh" class="queue-refresh" aria-label="Обновить очередь">↻</button></div>
-            <div class="queue-panel-content"><div class="queue-heading-line"><span id="queue-kind" class="queue-kind">ПРЕДМЕТ</span><span id="queue-sync" class="queue-sync" role="status">Подключаемся…</span></div><h2 id="queue-title">Загрузка очереди…</h2><p id="queue-schedule" class="queue-schedule"></p>
-              <div class="queue-action-bar"><div id="queue-my-status" class="queue-my-status">Ты ещё не в очереди</div><button type="button" id="queue-join-button" class="queue-primary">Встать в очередь <span aria-hidden="true">↗</span></button><button type="button" id="queue-leave-button" class="queue-secondary" hidden>Выйти из очереди</button></div>
-              <div id="queue-empty-state" class="queue-empty-state" hidden><span aria-hidden="true">[ ]</span><h3>Здесь пока тихо</h3><p>Первый в очереди — первый перед боссом.</p></div>
-              <ol id="queue-entries" class="queue-entries" aria-label="Участники очереди"></ol>
-              <div class="queue-panel-bottom"><span id="queue-count">0 участников</span><button type="button" id="queue-archive-button" class="queue-archive" hidden>Закрыть очередь</button></div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-    <section id="vladdrop-view" role="tabpanel" aria-labelledby="vladdrop-tab" tabindex="0" hidden>
-      <header class="drop-hero">
-        <div><div class="hero-pretitle"><span class="tiny-square"></span> ОХП://ОТКРЫТЬ_НЕИЗВЕСТНОСТЬ</div><h1>VLAD<span>DROP</span><sup>GG</sup></h1><p>Крути кейсы. Собирай Серёгу. <span>Легендарку сдать проще, чем лабу.</span></p></div>
-        <div class="drop-hero-stats"><div><strong id="drop-total">0</strong><span>ТВОИХ КРУТОК</span></div><div><strong><span id="drop-unique">0</span><small id="drop-catalog-size">/ 37</small></strong><span>МЕМОВ В КОЛЛЕКЦИИ</span></div></div>
       </header>
 
-      <div class="drop-community-counter" aria-label="Общий счётчик круток"><span>ВСЕГО КРУТОК НА САЙТЕ</span><strong id="drop-global-total">—</strong><small id="drop-global-note">С начала общего учёта</small></div>
-      <section class="drop-social terminal-card" aria-labelledby="drop-social-title">
-        <div class="drop-social-top"><div><div class="overline">DAILY / ВЛАД ЖДЁТ</div><h2 id="drop-social-title">Твой огонёк <span aria-hidden="true">🔥</span></h2><p id="drop-streak-status" role="status">Войди через Telegram, чтобы начать серию и попасть в рейтинг.</p></div><strong class="drop-streak-number" id="drop-streak-count">—</strong></div>
-        <div class="drop-social-actions"><button type="button" class="queue-secondary" id="drop-social-login">Войти через Telegram ↗</button><label class="drop-owned-filter" id="drop-reminders-control" hidden><input type="checkbox" id="drop-reminders-enabled"> Напоминать в Telegram в 20:00 МСК</label><span id="drop-account-stats" class="drop-mono"></span></div>
-        <p class="drop-ranking-note">Один день — хотя бы одна крутка. Рейтинг и огонёк учитывают крутки после входа с начала серверного учёта. Прежние локальные карты остаются в коллекции.</p>
-        <div class="drop-leaderboard-heading"><h3>Лидерборд</h3><div class="drop-filters" role="group" aria-label="Режим рейтинга"><button type="button" class="drop-filter" data-drop-ranking="spins" aria-pressed="true">По круткам</button><button type="button" class="drop-filter" data-drop-ranking="cards" aria-pressed="false">По уникальным картам</button></div></div>
-        <p id="drop-leaderboard-status" class="drop-mono" role="status">Загружаем рейтинг…</p><ol id="drop-leaderboard" class="drop-leaderboard"></ol>
-      </section>
-      <div class="drop-section-heading"><div class="overline"><span class="accent">01</span> / ВЫБЕРИ КЕЙС</div><span class="drop-free-tag">∞ ПОПЫТОК · ВСЕГДА БЕСПЛАТНО</span></div>
-      <div class="drop-cases" id="drop-cases" role="group" aria-label="Бесплатные кейсы"></div>
+      <nav class="site-tabs" role="tablist" aria-label="Разделы сайта">
+        <button
+          type="button"
+          class="site-tab"
+          id="oracle-tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="oracle-view"
+        >
+          <span aria-hidden="true">01 /</span> Оракул<span class="tab-extension"
+            >.exe</span
+          >
+        </button>
+        <button
+          type="button"
+          class="site-tab"
+          id="vladdrop-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="vladdrop-view"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">02 /</span> VladDrop<span
+            class="tab-extension"
+            >.gg</span
+          >
+        </button>
+      </nav>
 
-      <section class="drop-opening terminal-card" id="drop-opening" aria-labelledby="drop-case-title" aria-busy="false">
-        <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>std::optional&lt;legendary&gt;</span><span class="tab-x" id="drop-machine-status">READY TO DROP</span></div>
-        <div class="drop-machine-heading"><div><span class="drop-mono">ТВОЙ КЕЙС</span><h2 id="drop-case-title">Первая лаба</h2></div><span class="drop-open-counter">ДРОП <b>ГАРАНТИРОВАН</b> <span aria-hidden="true">↘</span></span></div>
-        <div class="drop-machine-layout">
-          <div class="drop-machine">
-            <div class="drop-reel" id="drop-reel" aria-label="Рулетка мемов"><div class="drop-reel-track" id="drop-reel-track" aria-hidden="true"></div><span class="drop-reel-pointer" aria-hidden="true"></span><span class="drop-reel-bottom" aria-hidden="true"></span></div>
-            <div class="drop-controls"><button type="button" class="drop-open-button" id="drop-open"><span aria-hidden="true">◇</span><span id="drop-open-label">Открыть кейс</span><span class="drop-button-price">БЕСПЛАТНО ↗</span></button><label class="drop-fast"><input type="checkbox" id="drop-fast"><span>Быстро</span><span aria-hidden="true">ϟ</span></label></div>
-            <details class="drop-odds"><summary>Шансы выпадения <span aria-hidden="true">+</span></summary><div id="drop-odds-list" class="drop-odds-list"></div><p>Сначала выбирается редкость, затем случайный мем внутри неё. У каждого мема одной редкости одинаковый шанс.</p></details>
+      <main id="oracle-view" role="tabpanel" aria-labelledby="oracle-tab">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="hero-pretitle">
+              <span class="tiny-square"></span> ОХП://ПРЕДСКАЗАТЕЛЬ_СУДЬБЫ
+              <span class="pretitle-num">[ 001 ]</span>
+            </div>
+            <h1 id="hero-title">
+              СДАШЬ ЛИ ТЫ
+              <span class="hero-line"
+                >ЛАБУ<span class="hero-question">?</span></span
+              >
+            </h1>
+            <p class="hero-sub">
+              У тебя есть код. У Влада Сергея — вопросы, на которые даже
+              компилятор отвечает <code>undefined behavior</code>.
+            </p>
+            <div class="hero-code">
+              <span class="prompt">$</span>
+              <span class="hero-code-command">g++ -std=c++23</span>
+              <span class="hero-code-filename">fate.cpp</span>
+              <span class="cursor-blink">▌</span>
+            </div>
           </div>
-          <aside class="drop-result" id="drop-result" aria-label="Последний выпавший мем">
-            <div class="drop-result-empty" id="drop-result-empty"><span aria-hidden="true">?</span><strong>Тут будет твой дроп</strong><p>Даже обычный Сергей —<br>уже необычный преподаватель.</p></div>
-            <div id="drop-result-content" hidden><div class="drop-result-top"><span class="drop-mono">ПОСЛЕДНИЙ ДРОП</span><span id="drop-result-new" class="drop-new">NEW</span></div><button type="button" id="drop-result-inspect" class="drop-result-image-button" aria-label="Открыть выпавший мем"><img id="drop-result-image" alt=""></button><span class="drop-rarity" id="drop-result-rarity"></span><h3 id="drop-result-title"></h3><p id="drop-result-caption"></p><button type="button" class="drop-text-button" id="drop-to-collection">В коллекцию <span aria-hidden="true">↗</span></button></div>
-          </aside>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-outline"></div>
+            <img src="/memes/saint.webp" alt="" fetchpriority="high" />
+            <div class="art-corner art-corner-top">
+              THE FINAL BOSS<br /><strong>LEVEL ∞</strong>
+            </div>
+            <div class="art-corner art-corner-bottom">
+              СВЯТОЙ<br />ПЛЮССЕР<span>✳</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="main-grid" aria-label="Предсказатель">
+          <div class="form-panel terminal-card">
+            <div class="windowbar">
+              <span class="traffic"><i></i><i></i><i></i></span
+              ><span>student_profile.cpp</span><span class="tab-x">C++</span>
+            </div>
+            <div class="form-content">
+              <div class="section-top">
+                <div class="overline">
+                  <span class="accent">01</span> / ТВОЁ ДОСЬЕ
+                </div>
+                <div class="file-status">● unsaved</div>
+              </div>
+              <h2>Кто идёт на <span>допсу?</span></h2>
+              <p class="panel-lead">
+                Заполни поля. Судьба собирается с флагом <code>-Werror</code>.
+              </p>
+              <form id="prediction-form" novalidate>
+                <div class="line-fields">
+                  <div class="field">
+                    <label for="firstName"
+                      ><span class="line-number">01</span>
+                      <span>std::string <b>имя</b></span></label
+                    ><input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      maxlength="60"
+                      placeholder="Иван"
+                      autocomplete="given-name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="lastName"
+                      ><span class="line-number">02</span>
+                      <span>std::string <b>фамилия</b></span></label
+                    ><input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      maxlength="60"
+                      placeholder="Иванов"
+                      autocomplete="family-name"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="line-fields">
+                  <div class="field">
+                    <label for="birthDate"
+                      ><span class="line-number">03</span>
+                      <span>auto <b>дата_рождения</b></span></label
+                    ><input
+                      id="birthDate"
+                      name="birthDate"
+                      type="date"
+                      min="1900-01-01"
+                      max="2100-12-31"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="examDate"
+                      ><span class="line-number">04</span>
+                      <span>auto <b>дата_сдачи</b></span></label
+                    ><input
+                      id="examDate"
+                      name="examDate"
+                      type="date"
+                      min="2000-01-01"
+                      max="2100-12-31"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="field field-lab">
+                  <label for="labNumber"
+                    ><span class="line-number">05</span>
+                    <span>int <b>номер_лабы</b></span></label
+                  >
+                  <div class="lab-control">
+                    <span class="lab-prefix">LAB #</span
+                    ><input
+                      id="labNumber"
+                      name="labNumber"
+                      type="number"
+                      min="1"
+                      max="99"
+                      step="1"
+                      placeholder="4"
+                      inputmode="numeric"
+                      required
+                    /><span class="line-comment">// 1..99</span>
+                  </div>
+                </div>
+                <div class="form-comment">
+                  }<span class="comment"> // попробуй вернуться живым</span>
+                </div>
+                <div
+                  id="form-error"
+                  class="form-error"
+                  role="alert"
+                  hidden
+                ></div>
+                <button id="predict-btn" class="predict-btn" type="submit">
+                  <span class="btn-icon">▷</span
+                  ><span class="btn-text">Скомпилировать судьбу</span
+                  ><span class="btn-arrow">↗</span>
+                </button>
+              </form>
+            </div>
+            <div class="form-bottom">
+              <span>UTF-8</span><span>Ln 5, Col 1</span><span>UTF-8 + UB</span>
+            </div>
+          </div>
+
+          <div
+            class="result-panel terminal-card"
+            id="result-panel"
+            aria-label="Прогноз"
+            data-mood="idle"
+          >
+            <div class="windowbar result-windowbar">
+              <span class="traffic"><i></i><i></i><i></i></span
+              ><span>oracle_output.log</span
+              ><span class="tab-x" id="result-window-label">WAITING</span>
+            </div>
+            <div class="result-inner">
+              <div class="section-top">
+                <div class="overline">
+                  <span class="accent">02</span> / ПРИГОВОР КОМПИЛЯТОРА
+                </div>
+                <div class="status-pill" id="status-pill">
+                  <span class="live-dot"></span> NO INPUT
+                </div>
+              </div>
+              <div class="result-main">
+                <div class="meter-shell">
+                  <div class="meter" id="meter" style="--chance: 0">
+                    <div class="meter-inner">
+                      <div class="meter-label">ШАНС СДАЧИ</div>
+                      <div class="meter-value" id="percentage">
+                        —<small>%</small>
+                      </div>
+                      <div class="meter-below" id="meter-below">
+                        NOT COMPILED
+                      </div>
+                    </div>
+                  </div>
+                  <div class="meter-star">✳</div>
+                </div>
+                <div class="result-title-block">
+                  <div class="verdict-tag" id="verdict-tag">
+                    // НЕОПРЕДЕЛЁННОСТЬ
+                  </div>
+                  <h2 id="verdict">
+                    ОЖИДАНИЕ<br />ПРИГОВОРА<span class="accent">_</span>
+                  </h2>
+                  <p id="description" class="description">
+                    Введи свои данные слева. Компилятор вычислит, сколько плюсов
+                    ты заслужил в этой вселенной.
+                  </p>
+                </div>
+              </div>
+              <div id="loading-block" class="loading-block" hidden>
+                <div class="loading-head">
+                  <span>fate compilation</span
+                  ><span class="loading-rotor">◌</span>
+                </div>
+                <div
+                  id="loading-lines"
+                  class="loading-lines"
+                  aria-live="polite"
+                ></div>
+                <div class="loading-progress">
+                  <span id="loading-progress-fill"></span>
+                </div>
+              </div>
+              <div id="result-details" class="result-details" hidden>
+                <div class="quote-row">
+                  <span class="quote-label">ВЫПАЛО ИЗ ВОПРОСНИКА</span>
+                  <p id="boss-quote"></p>
+                </div>
+                <div class="details-grid">
+                  <div>
+                    <span class="detail-label">ДИАГНОЗ</span
+                    ><strong id="diagnosis">—</strong>
+                  </div>
+                  <div>
+                    <span class="detail-label">ДОПСЫ</span
+                    ><strong id="dops">—</strong>
+                  </div>
+                </div>
+                <article class="question-card" aria-labelledby="question-title">
+                  <div class="question-meta">
+                    <span class="question-label">ЕЩЁ ОДИН МАЛЕНЬКИЙ ВОПРОС</span
+                    ><span id="question-topic"></span>
+                  </div>
+                  <h3 id="question-title"></h3>
+                  <p id="question-prompt"></p>
+                  <pre
+                    class="question-code"
+                  ><code id="question-code"></code></pre>
+                  <details class="question-answer" id="question-answer">
+                    <summary>
+                      <span class="answer-closed">Посмотреть ответ</span
+                      ><span class="answer-open">Скрыть ответ</span
+                      ><span class="answer-chevron" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="answer-content">
+                      <div class="answer-version">РАЗБОР / C++23</div>
+                      <div id="question-explanation"></div>
+                      <div
+                        id="question-references"
+                        class="question-references"
+                      ></div>
+                    </div>
+                  </details>
+                </article>
+                <figure class="meme-card">
+                  <img
+                    id="meme-image"
+                    src="/memes/saint.webp"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <figcaption id="meme-caption">АРХИВ КУЛЬТА</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="result-bottom">
+              <span id="ticket-label">PROCESS: <b>NOT STARTED</b></span
+              ><button type="button" class="copy-btn" id="copy-btn" hidden>
+                КОПИРОВАТЬ РЕЗУЛЬТАТ <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section
+        id="vladdrop-view"
+        role="tabpanel"
+        aria-labelledby="vladdrop-tab"
+        tabindex="0"
+        hidden
+      >
+        <header class="drop-hero">
+          <div>
+            <div class="hero-pretitle">
+              <span class="tiny-square"></span> ОХП://ОТКРЫТЬ_НЕИЗВЕСТНОСТЬ
+            </div>
+            <h1>VLAD<span>DROP</span><sup>GG</sup></h1>
+            <p>
+              Крути кейсы. Собирай Серёгу.
+              <span>Легендарку сдать проще, чем лабу.</span>
+            </p>
+          </div>
+          <div class="drop-hero-stats">
+            <div>
+              <strong id="drop-total">0</strong><span>ТВОИХ КРУТОК</span>
+            </div>
+            <div>
+              <strong
+                ><span id="drop-unique">0</span
+                ><small id="drop-catalog-size">/ 37</small></strong
+              ><span>МЕМОВ В КОЛЛЕКЦИИ</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="drop-community-counter" aria-label="Общий счётчик круток">
+          <span>ВСЕГО КРУТОК НА САЙТЕ</span
+          ><strong id="drop-global-total">—</strong
+          ><small id="drop-global-note">С начала общего учёта</small>
         </div>
-        <p id="drop-announcement" class="drop-announcement" role="status" aria-live="polite">Выбери кейс и испытай свой luck_factor.</p>
-      </section>
-
-      <section class="drop-collection" aria-labelledby="drop-collection-title">
-        <div class="drop-section-heading drop-collection-heading"><div><div class="overline"><span class="accent">02</span> / АРХИВ КУЛЬТА</div><h2 id="drop-collection-title">Твоя коллекция<span class="accent">_</span></h2></div><label class="drop-owned-filter"><input type="checkbox" id="drop-owned-only"> Только мои <span id="drop-owned-count">0</span></label></div>
-        <div class="drop-collection-toolbar"><div id="drop-filters" class="drop-filters" role="group" aria-label="Фильтр по редкости"></div><span class="drop-storage-note" id="drop-storage-note">Сохраняется в этом браузере</span></div>
-        <p class="drop-collection-empty" id="drop-collection-empty" hidden>Здесь пока пусто. Открой кейс — и первый мем займёт своё место.</p>
-        <div class="drop-meme-grid" id="drop-meme-grid"></div>
-        <div class="drop-collection-bottom"><span id="drop-collection-progress">Коллекция только начинается.</span><span>ВЛАД. СЕРГЕЙ. ДРОП.</span></div>
-      </section>
-      <noscript><p>Для открытия кейсов включи JavaScript в браузере.</p></noscript>
-    </section>
-  </div>
-
-  <dialog id="drop-win-dialog" class="drop-win-dialog" aria-labelledby="drop-win-title" aria-describedby="drop-win-caption">
-    <div class="drop-win-shell">
-      <header class="drop-win-header"><span class="drop-win-brand">VLAD<span>DROP</span><small>ДРОП ПОЛУЧЕН</small></span><button type="button" class="drop-win-close" id="drop-win-close" aria-label="Закрыть результат"><span aria-hidden="true">ESC</span><b aria-hidden="true">×</b></button></header>
-      <div class="drop-win-stage">
-        <div class="drop-win-heading"><div class="drop-win-badges"><span class="drop-rarity" id="drop-win-rarity"></span><span class="drop-win-new" id="drop-win-new">NEW</span></div><h2 id="drop-win-title"></h2></div>
-        <div class="drop-win-art"><img id="drop-win-image" alt=""></div>
-        <div class="drop-win-description"><p id="drop-win-caption"></p><span id="drop-win-source"></span></div>
-      </div>
-      <footer class="drop-win-footer"><button type="button" id="drop-win-again" class="drop-win-again"><span aria-hidden="true">◇</span> Открыть ещё <span aria-hidden="true">↗</span></button><button type="button" id="drop-win-collection" class="drop-win-collection">В коллекцию <span aria-hidden="true">↗</span></button><p>Мем уже в твоей коллекции</p></footer>
-    </div>
-  </dialog>
-
-  <dialog id="drop-meme-dialog" class="drop-meme-dialog" aria-labelledby="drop-meme-title">
-    <div class="windowbar"><span>archive / meme.webp</span><button type="button" class="dialog-close" id="drop-meme-close" aria-label="Закрыть мем">×</button></div>
-    <div class="drop-meme-detail"><img id="drop-meme-image" alt=""><span id="drop-meme-rarity" class="drop-rarity"></span><h2 id="drop-meme-title"></h2><p id="drop-meme-caption"></p><span id="drop-meme-owned" class="drop-mono"></span></div>
-  </dialog>
-
-  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
-    <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>telegram_identity.cpp</span><button type="button" class="dialog-close" id="auth-close" aria-label="Закрыть">×</button></div>
-    <div class="auth-content">
-      <div class="overline"><span class="accent">TG</span> / ЛИЧНОЕ ДЕЛО</div>
-      <h2 id="auth-title">Свой среди <span>плюсов</span></h2>
-      <div id="auth-signed-out">
-        <p class="auth-lead">Вход и регистрация через Telegram. Один аккаунт — одно досье.</p>
-        <p id="auth-unavailable" class="auth-notice" role="status" hidden>Вход через Telegram пока недоступен. Оракул работает без входа.</p>
-        <form id="auth-form">
-          <div class="line-fields">
-            <div class="field"><label for="auth-firstName">Имя</label><input id="auth-firstName" name="firstName" autocomplete="given-name" maxlength="60" required placeholder="Иван"></div>
-            <div class="field"><label for="auth-lastName">Фамилия</label><input id="auth-lastName" name="lastName" autocomplete="family-name" maxlength="60" required placeholder="Иванов"></div>
+        <section
+          class="drop-social terminal-card"
+          aria-labelledby="drop-social-title"
+        >
+          <div class="drop-social-top">
+            <div>
+              <div class="overline">DAILY / ВЛАД ЖДЁТ</div>
+              <h2 id="drop-social-title">
+                Твой огонёк <span aria-hidden="true">🔥</span>
+              </h2>
+              <p id="drop-streak-status" role="status">
+                Войди через Telegram, чтобы начать серию и попасть в рейтинг.
+              </p>
+            </div>
+            <strong class="drop-streak-number" id="drop-streak-count">—</strong>
           </div>
-          <div class="line-fields">
-            <div class="field"><label for="auth-birthDate">Дата рождения</label><input id="auth-birthDate" name="birthDate" type="date" autocomplete="bday" min="1900-01-01" required></div>
-            <div class="field"><label for="auth-telegramUsername">Ник в Telegram</label><input id="auth-telegramUsername" name="telegramUsername" autocomplete="username" maxlength="33" spellcheck="false" autocapitalize="none" required placeholder="@username"></div>
+          <div class="drop-social-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              id="drop-social-login"
+            >
+              Войти через Telegram ↗</button
+            ><label class="drop-owned-filter" id="drop-reminders-control" hidden
+              ><input type="checkbox" id="drop-reminders-enabled" /> Напоминать
+              в Telegram в 20:00 МСК</label
+            ><span id="drop-account-stats" class="drop-mono"></span>
           </div>
-          <button type="submit" id="auth-submit" class="predict-btn" disabled><span class="btn-text">Продолжить в Telegram</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
-        </form>
-        <div id="auth-pending" class="auth-pending" hidden>
-          <span class="pending-icon" aria-hidden="true">↗</span>
-          <h3>Подтверди, что это ты</h3>
-          <p>Открой бота, нажми «Запустить», затем «Да, это я. Войти». Вернись сюда — вход завершится автоматически.</p>
-          <a id="auth-telegram-link" class="telegram-link" target="_blank" rel="noopener noreferrer">Открыть Telegram <span aria-hidden="true">↗</span></a>
-          <div class="pending-status" role="status"><span class="live-dot"></span><span id="auth-pending-status">Ждём подтверждения…</span></div>
-          <button type="button" id="auth-cancel" class="auth-text-button">Отменить и изменить данные</button>
+          <p class="drop-ranking-note">
+            Один день — хотя бы одна крутка. Рейтинг и огонёк учитывают крутки
+            после входа с начала серверного учёта. Прежние локальные карты
+            остаются в коллекции.
+          </p>
+          <div class="drop-leaderboard-heading">
+            <h3>Лидерборд</h3>
+            <div class="drop-filters" role="group" aria-label="Режим рейтинга">
+              <button
+                type="button"
+                class="drop-filter"
+                data-drop-ranking="spins"
+                aria-pressed="true"
+              >
+                По круткам</button
+              ><button
+                type="button"
+                class="drop-filter"
+                data-drop-ranking="cards"
+                aria-pressed="false"
+              >
+                По уникальным картам
+              </button>
+            </div>
+          </div>
+          <p id="drop-leaderboard-status" class="drop-mono" role="status">
+            Загружаем рейтинг…
+          </p>
+          <ol id="drop-leaderboard" class="drop-leaderboard"></ol>
+        </section>
+        <div class="drop-section-heading">
+          <div class="overline">
+            <span class="accent">01</span> / ВЫБЕРИ КЕЙС
+          </div>
+          <span class="drop-free-tag">∞ ПОПЫТОК · ВСЕГДА БЕСПЛАТНО</span>
         </div>
-      </div>
-      <div id="auth-signed-in" hidden>
-        <div class="profile-badge"><span class="live-dot"></span> TELEGRAM VERIFIED</div>
-        <h3 id="profile-name"></h3><p id="profile-telegram"></p>
-        <dl class="profile-details"><dt>Дата рождения</dt><dd id="profile-birthDate"></dd></dl>
-        <button type="button" id="auth-logout" class="auth-secondary-button">Выйти из аккаунта</button>
-      </div>
-      <div id="auth-error" class="form-error" role="alert" hidden></div>
-    </div>
-  </dialog>
+        <div
+          class="drop-cases"
+          id="drop-cases"
+          role="group"
+          aria-label="Бесплатные кейсы"
+        ></div>
 
-  <dialog id="queue-join-dialog" class="auth-dialog queue-dialog" aria-labelledby="queue-join-title">
-    <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>enqueue(student)</span><button type="button" class="dialog-close" data-close-dialog="queue-join-dialog" aria-label="Закрыть">×</button></div>
-    <div class="auth-content"><div class="overline"><span class="accent">PUSH</span> / ЗАПИСЬ В ОЧЕРЕДЬ</div><h2 id="queue-join-title">Что <span>сдаёшь?</span></h2><p class="auth-lead" id="queue-join-subtitle"></p>
-      <form id="queue-join-form"><div class="field"><label for="queue-work-type">Тип работы</label><select id="queue-work-type" name="workType"><option value="lab">Лабораторная</option><option value="homework">Домашнее задание</option><option value="test">Тест</option><option value="other">Другое</option></select></div><div class="field" id="queue-lab-field"><label for="queue-lab-number">Номер лабораторной</label><input id="queue-lab-number" name="labNumber" type="number" min="1" max="99" step="1" inputmode="numeric" required placeholder="4"></div><div class="field"><label for="queue-work-details" id="queue-work-details-label">Комментарий — по желанию</label><input id="queue-work-details" name="workDetails" maxlength="240" placeholder="Например, пересдача второй части"></div><button type="submit" class="predict-btn" id="queue-join-submit"><span class="btn-text">Занять место</span><span class="btn-arrow" aria-hidden="true">↗</span></button></form>
+        <section
+          class="drop-opening terminal-card"
+          id="drop-opening"
+          aria-labelledby="drop-case-title"
+          aria-busy="false"
+        >
+          <div class="windowbar">
+            <span class="traffic"><i></i><i></i><i></i></span
+            ><span>std::optional&lt;legendary&gt;</span
+            ><span class="tab-x" id="drop-machine-status">READY TO DROP</span>
+          </div>
+          <div class="drop-machine-heading">
+            <div>
+              <span class="drop-mono">ТВОЙ КЕЙС</span>
+              <h2 id="drop-case-title">Первая лаба</h2>
+            </div>
+            <span class="drop-open-counter"
+              >ДРОП <b>ГАРАНТИРОВАН</b> <span aria-hidden="true">↘</span></span
+            >
+          </div>
+          <div class="drop-machine-layout">
+            <div class="drop-machine">
+              <div class="drop-reel" id="drop-reel" aria-label="Рулетка мемов">
+                <div
+                  class="drop-reel-track"
+                  id="drop-reel-track"
+                  aria-hidden="true"
+                ></div>
+                <span class="drop-reel-pointer" aria-hidden="true"></span
+                ><span class="drop-reel-bottom" aria-hidden="true"></span>
+              </div>
+              <div class="drop-controls">
+                <button type="button" class="drop-open-button" id="drop-open">
+                  <span aria-hidden="true">◇</span
+                  ><span id="drop-open-label">Открыть кейс</span
+                  ><span class="drop-button-price">БЕСПЛАТНО ↗</span></button
+                ><label class="drop-fast"
+                  ><input type="checkbox" id="drop-fast" /><span>Быстро</span
+                  ><span aria-hidden="true">ϟ</span></label
+                >
+              </div>
+              <details class="drop-odds">
+                <summary>
+                  Шансы выпадения <span aria-hidden="true">+</span>
+                </summary>
+                <div id="drop-odds-list" class="drop-odds-list"></div>
+                <p>
+                  Сначала выбирается редкость, затем случайный мем внутри неё. У
+                  каждого мема одной редкости одинаковый шанс.
+                </p>
+              </details>
+            </div>
+            <aside
+              class="drop-result"
+              id="drop-result"
+              aria-label="Последний выпавший мем"
+            >
+              <div class="drop-result-empty" id="drop-result-empty">
+                <span aria-hidden="true">?</span
+                ><strong>Тут будет твой дроп</strong>
+                <p>Даже обычный Сергей —<br />уже необычный преподаватель.</p>
+              </div>
+              <div id="drop-result-content" hidden>
+                <div class="drop-result-top">
+                  <span class="drop-mono">ПОСЛЕДНИЙ ДРОП</span
+                  ><span id="drop-result-new" class="drop-new">NEW</span>
+                </div>
+                <button
+                  type="button"
+                  id="drop-result-inspect"
+                  class="drop-result-image-button"
+                  aria-label="Открыть выпавший мем"
+                >
+                  <img id="drop-result-image" alt="" /></button
+                ><span class="drop-rarity" id="drop-result-rarity"></span>
+                <h3 id="drop-result-title"></h3>
+                <p id="drop-result-caption"></p>
+                <button
+                  type="button"
+                  class="drop-text-button"
+                  id="drop-to-collection"
+                >
+                  В коллекцию <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+          <p
+            id="drop-announcement"
+            class="drop-announcement"
+            role="status"
+            aria-live="polite"
+          >
+            Выбери кейс и испытай свой luck_factor.
+          </p>
+        </section>
+
+        <section
+          class="drop-collection"
+          aria-labelledby="drop-collection-title"
+        >
+          <div class="drop-section-heading drop-collection-heading">
+            <div>
+              <div class="overline">
+                <span class="accent">02</span> / АРХИВ КУЛЬТА
+              </div>
+              <h2 id="drop-collection-title">
+                Твоя коллекция<span class="accent">_</span>
+              </h2>
+            </div>
+            <label class="drop-owned-filter"
+              ><input type="checkbox" id="drop-owned-only" /> Только мои
+              <span id="drop-owned-count">0</span></label
+            >
+          </div>
+          <div class="drop-collection-toolbar">
+            <div
+              id="drop-filters"
+              class="drop-filters"
+              role="group"
+              aria-label="Фильтр по редкости"
+            ></div>
+            <span class="drop-storage-note" id="drop-storage-note"
+              >Сохраняется в этом браузере</span
+            >
+          </div>
+          <p class="drop-collection-empty" id="drop-collection-empty" hidden>
+            Здесь пока пусто. Открой кейс — и первый мем займёт своё место.
+          </p>
+          <div class="drop-meme-grid" id="drop-meme-grid"></div>
+          <div class="drop-collection-bottom">
+            <span id="drop-collection-progress"
+              >Коллекция только начинается.</span
+            ><span>ВЛАД. СЕРГЕЙ. ДРОП.</span>
+          </div>
+        </section>
+        <noscript
+          ><p>Для открытия кейсов включи JavaScript в браузере.</p></noscript
+        >
+      </section>
     </div>
-  </dialog>
-  <dialog id="queue-create-dialog" class="auth-dialog queue-dialog" aria-labelledby="queue-create-title">
-    <div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>new event_queue</span><button type="button" class="dialog-close" data-close-dialog="queue-create-dialog" aria-label="Закрыть">×</button></div>
-    <div class="auth-content"><div class="overline"><span class="accent">NEW</span> / СПЕЦМЕРОПРИЯТИЕ</div><h2 id="queue-create-title">Ещё одна <span>очередь</span></h2><p class="auth-lead">Название и дата определяют мероприятие. Одинаковые очереди не дублируются.</p><form id="queue-create-form"><div class="field"><label for="queue-event-title">Название мероприятия</label><input id="queue-event-title" name="title" minlength="2" maxlength="100" required placeholder="Например, защита проекта"></div><div class="field"><label for="queue-event-date">Дата мероприятия</label><input id="queue-event-date" name="eventDate" type="date" required></div><button type="submit" class="predict-btn" id="queue-create-submit"><span class="btn-text">Создать очередь</span><span class="btn-arrow" aria-hidden="true">+</span></button></form></div>
-  </dialog>
-  <dialog id="queue-confirm-dialog" class="auth-dialog queue-dialog" aria-labelledby="queue-confirm-title"><div class="windowbar"><span class="traffic"><i></i><i></i><i></i></span><span>confirm_action.cpp</span><button type="button" class="dialog-close" data-close-dialog="queue-confirm-dialog" aria-label="Закрыть">×</button></div><div class="auth-content"><h2 id="queue-confirm-title"></h2><p id="queue-confirm-message" class="auth-lead"></p><button type="button" id="queue-confirm-button" class="predict-btn">Подтвердить</button><button type="button" class="auth-text-button queue-confirm-cancel" data-close-dialog="queue-confirm-dialog">Отмена</button></div></dialog>
-  <dialog id="site-error-dialog" class="site-error-dialog" aria-labelledby="site-error-title"><div class="site-error-content"><div class="site-error-code">FATAL ERROR / ДОПСА.EXE</div><h2 id="site-error-title">Влад Сергей отправил тебя на допсу.</h2><p class="site-error-condolences">Соболезнования 😭</p><p id="site-error-details" class="site-error-details"></p><button type="button" id="site-error-close" class="queue-secondary">Собраться с силами</button></div></dialog>
-</body>
+
+    <dialog
+      id="drop-win-dialog"
+      class="drop-win-dialog"
+      aria-labelledby="drop-win-title"
+      aria-describedby="drop-win-caption"
+    >
+      <div class="drop-win-shell">
+        <header class="drop-win-header">
+          <span class="drop-win-brand"
+            >VLAD<span>DROP</span><small>ДРОП ПОЛУЧЕН</small></span
+          ><button
+            type="button"
+            class="drop-win-close"
+            id="drop-win-close"
+            aria-label="Закрыть результат"
+          >
+            <span aria-hidden="true">ESC</span><b aria-hidden="true">×</b>
+          </button>
+        </header>
+        <div class="drop-win-stage">
+          <div class="drop-win-heading">
+            <div class="drop-win-badges">
+              <span class="drop-rarity" id="drop-win-rarity"></span
+              ><span class="drop-win-new" id="drop-win-new">NEW</span>
+            </div>
+            <h2 id="drop-win-title"></h2>
+          </div>
+          <div class="drop-win-art"><img id="drop-win-image" alt="" /></div>
+          <div class="drop-win-description">
+            <p id="drop-win-caption"></p>
+            <span id="drop-win-source"></span>
+          </div>
+        </div>
+        <footer class="drop-win-footer">
+          <button type="button" id="drop-win-again" class="drop-win-again">
+            <span aria-hidden="true">◇</span> Открыть ещё
+            <span aria-hidden="true">↗</span></button
+          ><button
+            type="button"
+            id="drop-win-collection"
+            class="drop-win-collection"
+          >
+            В коллекцию <span aria-hidden="true">↗</span>
+          </button>
+          <p>Мем уже в твоей коллекции</p>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog
+      id="drop-meme-dialog"
+      class="drop-meme-dialog"
+      aria-labelledby="drop-meme-title"
+    >
+      <div class="windowbar">
+        <span>archive / meme.webp</span
+        ><button
+          type="button"
+          class="dialog-close"
+          id="drop-meme-close"
+          aria-label="Закрыть мем"
+        >
+          ×
+        </button>
+      </div>
+      <div class="drop-meme-detail">
+        <img id="drop-meme-image" alt="" /><span
+          id="drop-meme-rarity"
+          class="drop-rarity"
+        ></span>
+        <h2 id="drop-meme-title"></h2>
+        <p id="drop-meme-caption"></p>
+        <span id="drop-meme-owned" class="drop-mono"></span>
+      </div>
+    </dialog>
+
+    <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+      <div class="windowbar">
+        <span class="traffic"><i></i><i></i><i></i></span
+        ><span>telegram_identity.cpp</span
+        ><button
+          type="button"
+          class="dialog-close"
+          id="auth-close"
+          aria-label="Закрыть"
+        >
+          ×
+        </button>
+      </div>
+      <div class="auth-content">
+        <div class="overline"><span class="accent">TG</span> / ЛИЧНОЕ ДЕЛО</div>
+        <h2 id="auth-title">Свой среди <span>плюсов</span></h2>
+        <div id="auth-signed-out">
+          <p class="auth-lead">
+            Вход и регистрация через Telegram. Один аккаунт — одно досье.
+          </p>
+          <p id="auth-unavailable" class="auth-notice" role="status" hidden>
+            Вход через Telegram пока недоступен. Оракул работает без входа.
+          </p>
+          <form id="auth-form">
+            <div class="line-fields">
+              <div class="field">
+                <label for="auth-firstName">Имя</label
+                ><input
+                  id="auth-firstName"
+                  name="firstName"
+                  autocomplete="given-name"
+                  maxlength="60"
+                  required
+                  placeholder="Иван"
+                />
+              </div>
+              <div class="field">
+                <label for="auth-lastName">Фамилия</label
+                ><input
+                  id="auth-lastName"
+                  name="lastName"
+                  autocomplete="family-name"
+                  maxlength="60"
+                  required
+                  placeholder="Иванов"
+                />
+              </div>
+            </div>
+            <div class="line-fields">
+              <div class="field">
+                <label for="auth-birthDate">Дата рождения</label
+                ><input
+                  id="auth-birthDate"
+                  name="birthDate"
+                  type="date"
+                  autocomplete="bday"
+                  min="1900-01-01"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="auth-telegramUsername">Ник в Telegram</label
+                ><input
+                  id="auth-telegramUsername"
+                  name="telegramUsername"
+                  autocomplete="username"
+                  maxlength="33"
+                  spellcheck="false"
+                  autocapitalize="none"
+                  required
+                  placeholder="@username"
+                />
+              </div>
+            </div>
+            <button type="submit" id="auth-submit" class="predict-btn" disabled>
+              <span class="btn-text">Продолжить в Telegram</span
+              ><span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <div id="auth-pending" class="auth-pending" hidden>
+            <span class="pending-icon" aria-hidden="true">↗</span>
+            <h3>Подтверди, что это ты</h3>
+            <p>
+              Открой бота, нажми «Запустить», затем «Да, это я. Войти». Вернись
+              сюда — вход завершится автоматически.
+            </p>
+            <a
+              id="auth-telegram-link"
+              class="telegram-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Открыть Telegram <span aria-hidden="true">↗</span></a
+            >
+            <div class="pending-status" role="status">
+              <span class="live-dot"></span
+              ><span id="auth-pending-status">Ждём подтверждения…</span>
+            </div>
+            <button type="button" id="auth-cancel" class="auth-text-button">
+              Отменить и изменить данные
+            </button>
+          </div>
+        </div>
+        <div id="auth-signed-in" hidden>
+          <div class="profile-badge">
+            <span class="live-dot"></span> TELEGRAM VERIFIED
+          </div>
+          <h3 id="profile-name"></h3>
+          <p id="profile-telegram"></p>
+          <dl class="profile-details">
+            <dt>Дата рождения</dt>
+            <dd id="profile-birthDate"></dd>
+          </dl>
+          <button type="button" id="auth-logout" class="auth-secondary-button">
+            Выйти из аккаунта
+          </button>
+        </div>
+        <div id="auth-error" class="form-error" role="alert" hidden></div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="site-error-dialog"
+      class="site-error-dialog"
+      aria-labelledby="site-error-title"
+    >
+      <div class="site-error-content">
+        <div class="site-error-code">FATAL ERROR / ДОПСА.EXE</div>
+        <h2 id="site-error-title">Влад Сергей отправил тебя на допсу.</h2>
+        <p class="site-error-condolences">Соболезнования 😭</p>
+        <p id="site-error-details" class="site-error-details"></p>
+        <button type="button" id="site-error-close" class="secondary-button">
+          Собраться с силами
+        </button>
+      </div>
+    </dialog>
+  </body>
 </html>
