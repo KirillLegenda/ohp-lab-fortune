@@ -1,0 +1,284 @@
+:root {
+  color-scheme: dark;
+  --bg: #101712;
+  --card: #18241d;
+  --line: #35463b;
+  --green: #d5ee8c;
+  --soft: #b3c2b5;
+  --ink: #f3f5ec;
+  font:
+    100%/1.5 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.shell {
+  width: min(72rem, 92%);
+  margin: auto;
+}
+.bar {
+  border-bottom: 1px solid var(--line);
+}
+.top,
+.actions,
+.meta,
+.hero,
+.filters,
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.top,
+.meta,
+.hero {
+  justify-content: space-between;
+}
+.top {
+  min-height: 4.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-decoration: none;
+}
+.mark {
+  font: 800 1.4rem monospace;
+  color: var(--green);
+}
+.muted,
+.hint,
+.meta {
+  color: var(--soft);
+}
+.hero {
+  padding: 2rem 0;
+}
+.eyebrow {
+  color: var(--green);
+  font: 500 0.85rem monospace;
+  letter-spacing: 0.08em;
+}
+.portrait {
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: 20%;
+  border: 1px solid var(--line);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.85rem;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+}
+h2 {
+  font-size: 1.4rem;
+}
+h3 {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.tabs {
+  display: flex;
+  gap: 1.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.tabs a,
+.filters a,
+.pages a {
+  color: var(--soft);
+  text-decoration: none;
+  padding: 0.55rem 0;
+}
+.tabs [aria-current] {
+  color: var(--green);
+  border-bottom: 3px solid;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 2rem;
+  margin: 2rem 0 4rem;
+}
+.panel {
+  padding: 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+label {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  margin: 0.85rem 0;
+}
+.hint,
+.meta {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.meta {
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+input,
+textarea,
+select {
+  display: block;
+  margin-top: 0.35rem;
+  width: 100%;
+  border: 1px solid #536459;
+  background: #101b14;
+  color: var(--ink);
+  border-radius: 0.4rem;
+  padding: 0.65rem;
+  font: inherit;
+}
+textarea {
+  resize: vertical;
+}
+button {
+  cursor: pointer;
+  background: #293b2e;
+  border: 1px solid #516655;
+  color: var(--ink);
+  font: 600 0.94rem system-ui;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.45rem;
+}
+.primary {
+  background: var(--green);
+  color: #182216;
+  border: 0;
+}
+.quiet,
+.danger {
+  background: transparent;
+}
+.danger,
+summary {
+  color: #f4bca6;
+}
+.actions,
+.filters,
+.pages {
+  flex-wrap: wrap;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.check input {
+  width: auto;
+  margin: 0;
+}
+.note {
+  margin-bottom: 0.8rem;
+}
+.filters {
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.filters a {
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.7rem;
+  border-radius: 2rem;
+}
+.filters [aria-current] {
+  color: var(--green);
+  border-color: var(--green);
+}
+.empty {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.7rem;
+  color: var(--soft);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.photo {
+  overflow: hidden;
+  padding: 0;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  object-fit: contain;
+  background: #0d120e;
+}
+.photo > div {
+  padding: 1rem;
+}
+.active,
+.meta strong {
+  color: var(--green);
+}
+details {
+  margin-top: 0.7rem;
+}
+summary {
+  cursor: pointer;
+}
+details form {
+  margin-top: 0.5rem;
+}
+.login {
+  margin: 10vh auto;
+  max-width: 28rem;
+}
+.sr {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@media (max-width: 46rem) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .portrait {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .shell {
+    width: 92%;
+  }
+  .hero {
+    padding: 1.5rem 0;
+  }
+  .meta {
+    gap: 0.25rem;
+  }
+  .top {
+    min-height: 3.75rem;
+  }
+}

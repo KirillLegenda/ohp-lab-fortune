@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ohp-lab-fortune"
+version = "5.0.0"
+requires-python = ">=3.11"
+dependencies = ["Flask==3.1.3", "gunicorn==27.0.1", "psycopg[binary]==3.3.9", "Pillow==13.0.0"]
+
+[project.scripts]
+ohp = "ohp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["ohp", "public"]
+exclude = ["public/memes/mem.jpg", "**/__pycache__/**", "**/.DS_Store"]
+
+[tool.hatch.build.targets.wheel.sources]
+public = "ohp/public"
+
+[tool.hatch.build.targets.sdist]
+include = ["/ohp", "/public", "/pyproject.toml"]
+exclude = ["/public/memes/mem.jpg", "**/__pycache__/**", "**/.DS_Store"]

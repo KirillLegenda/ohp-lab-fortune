@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!pyproject.toml
+!ohp/
+!ohp/**
+!public/
+!public/**
+!tests/
+!tests/test_postgres.py
+**/__pycache__/
+**/.DS_Store
+public/memes/mem.jpg

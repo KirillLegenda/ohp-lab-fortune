@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Образ персонажа</p>
+      <h1>Святой Плюссер</h1>
+      <p class="muted">Материалы для мемов о Владе Сергее и ИТМО</p>
+    </div>
+    <img class="portrait" src="{{ url_for('saint') }}" alt="Икона Святого Плюссера">
+  </section>
+  <nav class="tabs" aria-label="Разделы">
+    {% for key, name in [('notes', 'Материалы'), ('photos', 'Фотографии')] %}
+      <a href="{{ url_for('index', tab=key) }}" {% if tab == key %}aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
+  <div class="layout">
+    {% if tab == 'notes' %}
+      {% include 'notes.html' %}
+    {% else %}
+      {% include 'photos.html' %}
+    {% endif %}
+  </div>
+  <nav class="pages" aria-label="Страницы">
+    {% if page > 1 %}<a href="{{ url_for('index', tab=tab, category=category, page=page-1) }}">Назад</a>{% endif %}
+    {% if more %}<a href="{{ url_for('index', tab=tab, category=category, page=page+1) }}">Далее</a>{% endif %}
+  </nav>
+{% endblock %}

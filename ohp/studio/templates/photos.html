@@ -1,0 +1,42 @@
+<aside class="panel entry">
+  <h2>Загрузить фотографию</h2>
+  <form action="{{ url_for('add_photo') }}" method="post" enctype="multipart/form-data">
+    {{ token() }}
+    <label>Файл<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+    <p class="hint">JPEG, PNG или WebP до 5 МиБ.</p>
+    <label>Название<input name="label" maxlength="80" placeholder="Например, у доски"></label>
+    <button class="primary">Загрузить</button>
+  </form>
+</aside>
+<section>
+  <h2>Референсы</h2>
+  <p class="hint">Выбранное фото используется для черновика. По умолчанию берётся икона Святого Плюссера. Удаление активного фото возвращает икону для следующих мемов.</p>
+  <form method="post" action="{{ url_for('select_reference', photo_id=0) }}">
+    {{ token() }}<button>Вернуть образ по умолчанию</button>
+  </form>
+  <div class="gallery">
+    {% for row in rows %}
+      <article class="panel photo">
+        <img src="{{ url_for('photo', photo_id=row.id) }}" loading="lazy" alt="{{ row.label }}">
+        <div>
+          <h3>{{ row.label }}</h3>
+          {% if row.selected %}
+            <p class="active">Используется в мемах</p>
+          {% else %}
+            <form method="post" action="{{ url_for('select_reference', photo_id=row.id) }}">
+              {{ token() }}<button>Выбрать для мемов</button>
+            </form>
+          {% endif %}
+          <details>
+            <summary>Удалить фото</summary>
+            <form action="{{ url_for('remove_photo', photo_id=row.id) }}" method="post">
+              {{ token() }}<button class="danger">Подтвердить удаление</button>
+            </form>
+          </details>
+        </div>
+      </article>
+    {% else %}
+      <div class="empty">Загруженных фотографий пока нет.</div>
+    {% endfor %}
+  </div>
+</section>

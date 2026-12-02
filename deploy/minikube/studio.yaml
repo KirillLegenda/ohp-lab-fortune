@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata: {name: ohp-studio}
+spec:
+  selector: {app: ohp-studio}
+  ports: [{port: 80, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ohp-studio}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ohp-studio}}
+  template:
+    metadata: {labels: {app: ohp-studio}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: studio
+          image: ohp-local:BUILD
+          imagePullPolicy: Never
+          command:
+            - gunicorn
+            - "--bind=0.0.0.0:8000"
+            - --workers=2
+            - "ohp.studio.web:create_app()"
+          envFrom:
+            - configMapRef: {name: ohp}
+            - secretRef: {name: ohp-db}
+            - secretRef: {name: ohp-studio-login}
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /login, port: http}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
